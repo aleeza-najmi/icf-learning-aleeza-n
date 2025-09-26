@@ -1,6 +1,10 @@
 package org.firstinspires.ftc.teamcode.opModes;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.RunCommand;
@@ -16,15 +20,14 @@ import org.firstinspires.ftc.teamcode.subsystem.MotorSubsystem;
 public class exampleOpMode extends CommandOpMode {
     private MotorSubsystem m_motorSubsystem;
     private IntakeCommand m_intakeCommand;
-    private GamepadEx m_driver;
+    private Gamepad m_driver;
     private Button m_intakeButton;
-
     private Button m_outtakeButton;
     @Override
     public void initialize() {
         m_motorSubsystem = new MotorSubsystem(hardwareMap);
         m_intakeCommand = new IntakeCommand(m_motorSubsystem);
-        m_driver = new GamepadEx(gamepad1);
+        m_driver = new Gamepad();
         m_intakeButton = (new GamepadButton(m_driver, GamepadKeys.Button.RIGHT_BUMPER)).whileHeld(m_intakeCommand);
 
         m_outtakeButton = (new GamepadButton(m_driver, GamepadKeys.Button.LEFT_BUMPER)).whileHeld(new InstantCommand(
@@ -38,6 +41,7 @@ public class exampleOpMode extends CommandOpMode {
                     m_motorSubsystem.setSpeed(0.0);
                 }, m_motorSubsystem
         ));
+
 
     }
 }
