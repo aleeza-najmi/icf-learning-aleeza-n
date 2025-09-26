@@ -12,7 +12,7 @@ import com.seattlesolvers.solverslib.command.button.Button;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
-
+//import com.seattlesolvers.solverslib.gamepad;
 import org.firstinspires.ftc.teamcode.commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.subsystem.MotorSubsystem;
 
@@ -27,10 +27,13 @@ public class exampleOpMode extends CommandOpMode {
     public void initialize() {
         m_motorSubsystem = new MotorSubsystem(hardwareMap);
         m_intakeCommand = new IntakeCommand(m_motorSubsystem);
-        m_driver = new Gamepad();
-        m_intakeButton = (new GamepadButton(m_driver, GamepadKeys.Button.RIGHT_BUMPER)).whileHeld(m_intakeCommand);
+        m_driver = new Gamepad(gamepad1);
+        
+        m_intakeButton = (new GamepadButton(m_driver,
+                GamepadKeys.Button.RIGHT_BUMPER)).whileHeld(m_intakeCommand);
 
-        m_outtakeButton = (new GamepadButton(m_driver, GamepadKeys.Button.LEFT_BUMPER)).whileHeld(new InstantCommand(
+        m_outtakeButton = (new GamepadButton(m_driver,
+                GamepadKeys.Button.LEFT_BUMPER)).whileHeld(new InstantCommand(
                 () -> {m_motorSubsystem.setSpeed(-1);
                     }, m_motorSubsystem
         ));
